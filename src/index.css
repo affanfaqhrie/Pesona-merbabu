@@ -1,0 +1,54 @@
+/* ==================================================
+   CSS GLOBAL
+   Berisi: palet warna Modern Javanese Tourism, font,
+   reset dasar, dan aturan umum.
+   Ingin ganti tema warna? Cukup ubah nilai di :root.
+   ================================================== */
+
+/* ===== PALET WARNA MODERN JAVANESE TOURISM ===== */
+:root {
+  --hijau-hutan: #183B2B;   /* Forest Green  - warna utama */
+  --emas: #B58A45;          /* Classic Gold  - aksen elegan */
+  --emas-terang: #CFA964;   /* Versi terang emas, dipakai untuk hover */
+  --krem: #E9DFC9;          /* Warm Cream    - latar lembut */
+  --cokelat-kayu: #573A2B;  /* Wood Brown    - warna teks hangat */
+  --putih-gading: #F8F6F0;  /* Off White     - latar bersih */
+}
+
+/* Reset dasar: hapus jarak bawaan browser */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling saat klik menu anchor */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--putih-gading);
+  color: var(--cokelat-kayu);
+  line-height: 1.6;
+  /* Mencegah scroll horizontal di layar HP */
+  overflow-x: hidden;
+}
+
+/* Judul memakai font serif elegan (nuansa premium) */
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Agar judul section tidak tertutup navbar saat di-scroll */
+section {
+  scroll-margin-top: 80px;
+}

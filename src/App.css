@@ -1,0 +1,912 @@
+/* ==================================================
+   CSS HALAMAN UTAMA PESONA MERBABU
+   Tema: Modern Javanese Tourism
+   Urutan gaya: Navbar, Hero, Tombol, Bagian Umum,
+   Tentang, Jalur, Galeri, Informasi, Footer, Responsive.
+   Semua warna memakai variabel dari src/index.css.
+   ================================================== */
+
+/* ===== NAVBAR ===== */
+/* Navbar transparan di atas hero, berubah solid saat di-scroll
+   (kelas .navbar-solid ditambah lewat state React) */
+.navbar {
+  position: fixed; /* Selalu di atas layar */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: transparent;
+  transition: background-color 0.4s, box-shadow 0.4s;
+}
+
+.navbar-solid {
+  background-color: var(--hijau-hutan);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.navbar-dalam {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--putih-gading);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+/* Ikon batik kawung kecil di samping teks logo */
+.logo-ikon {
+  width: 28px;
+  height: 28px;
+}
+
+/* Kata "MERBABU" pada logo diberi warna emas */
+.logo-emas {
+  color: var(--emas);
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 26px;
+}
+
+.navbar-menu a {
+  color: var(--putih-gading);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+/* Link berubah warna emas saat disorot mouse */
+.navbar-menu a:hover {
+  color: var(--emas-terang);
+}
+
+/* Tombol login berbentuk pil berwarna emas */
+.navbar-menu .tombol-login {
+  background-color: var(--emas);
+  color: var(--hijau-hutan);
+  padding: 9px 28px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.navbar-menu .tombol-login:hover {
+  background-color: var(--emas-terang);
+  color: var(--hijau-hutan);
+}
+
+/* Tombol hamburger: tiga garis, disembunyikan di layar besar */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.menu-toggle span {
+  width: 26px;
+  height: 3px;
+  background-color: var(--putih-gading);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Tiga garis berubah jadi tanda X saat menu terbuka */
+.menu-toggle.aktif span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.aktif span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.aktif span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+/* Lapisan gelap kehijauan agar teks mudah dibaca */
+.hero-overlay {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  position: relative;
+  background: linear-gradient(
+    to bottom,
+    rgba(24, 59, 43, 0.55),
+    rgba(10, 20, 15, 0.82)
+  );
+}
+
+/* Ornamen gunungan wayang transparan di sisi kanan hero */
+.hero-gunungan {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 78%;
+  opacity: 0.22;
+  pointer-events: none; /* Agar tidak mengganggu klik */
+}
+
+/* Teks kecil di atas judul (tagline) */
+.hero-pembuka {
+  color: var(--emas);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+/* Ukuran judul menyesuaikan lebar layar memakai clamp */
+.hero-judul {
+  color: var(--putih-gading);
+  font-size: clamp(40px, 7vw, 76px);
+  letter-spacing: 4px;
+  line-height: 1.1;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.hero-subtitle {
+  color: var(--krem);
+  font-size: clamp(16px, 2.2vw, 21px);
+  letter-spacing: 1px;
+  margin: 18px 0 36px;
+}
+
+/* Wadah dua tombol di hero */
+.hero-tombol {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ===== TOMBOL (dipakai di hero) ===== */
+/* Tombol utama berwarna emas */
+.tombol-utama {
+  display: inline-block;
+  background-color: var(--emas);
+  color: var(--hijau-hutan);
+  padding: 14px 36px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.tombol-utama:hover {
+  background-color: var(--emas-terang);
+  transform: translateY(-3px);
+}
+
+/* Tombol kedua hanya garis emas (outline) */
+.tombol-garis {
+  display: inline-block;
+  border: 2px solid var(--emas);
+  color: var(--putih-gading);
+  padding: 12px 34px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: background-color 0.3s, color 0.3s, transform 0.3s;
+}
+
+.tombol-garis:hover {
+  background-color: var(--emas);
+  color: var(--hijau-hutan);
+  transform: translateY(-3px);
+}
+
+/* ===== BAGIAN UMUM (dipakai semua section) ===== */
+.bagian {
+  padding: 96px 24px;
+}
+
+.bagian-dalam {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* Section dengan latar hijau hutan (Jalur Pendakian) */
+.bagian-hijau {
+  background-color: var(--hijau-hutan);
+}
+
+.bagian-hijau .bagian-judul {
+  color: var(--putih-gading);
+}
+
+/* Section dengan latar krem (Informasi) */
+.bagian-krem {
+  background-color: var(--krem);
+}
+
+/* Label kecil di atas judul section */
+.bagian-label {
+  color: var(--emas);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.bagian-judul {
+  color: var(--hijau-hutan);
+  font-size: clamp(28px, 4vw, 38px);
+  margin: 8px 0 14px;
+}
+
+/* Garis emas kecil di bawah judul section */
+.garis {
+  width: 70px;
+  height: 3px;
+  background: linear-gradient(to right, var(--emas), transparent);
+  border-radius: 2px;
+  margin-bottom: 48px;
+}
+
+/* Pembatas antar section memakai motif batik parang */
+.pembatas-parang {
+  height: 30px;
+  background-image: url('./assets/parang.svg');
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 90px 27px;
+  opacity: 0.55;
+}
+
+/* ===== TENTANG ===== */
+.tentang-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.tentang-teks p {
+  margin-bottom: 16px;
+  line-height: 1.9;
+}
+
+/* Daftar daya tarik dengan bullet belah ketupat emas */
+.tentang-lista {
+  list-style: none;
+  margin: 8px 0 20px;
+}
+
+.tentang-lista li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 10px;
+}
+
+.tentang-lista li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  background-color: var(--emas);
+  transform: rotate(45deg); /* Belah ketupat, mirip motif batik */
+}
+
+/* Foto dengan bingkai emas bergaya offset */
+.tentang-foto-bingkai {
+  position: relative;
+}
+
+/* Bingkai emas digeser ke kanan atas di belakang foto */
+.tentang-foto-bingkai::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  bottom: 14px;
+  left: 14px;
+  border: 2px solid var(--emas);
+  border-radius: 16px;
+}
+
+.tentang-foto {
+  position: relative; /* Agar berada di atas bingkai */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(24, 59, 43, 0.25);
+}
+
+/* Kotak fakta kecil di bawah teks */
+.tentang-fakta {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.fakta-item {
+  flex: 1;
+  background-color: var(--krem);
+  border-top: 3px solid var(--emas);
+  border-radius: 10px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.fakta-item strong {
+  display: block;
+  color: var(--hijau-hutan);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+}
+
+.fakta-item span {
+  font-size: 12px;
+  color: var(--cokelat-kayu);
+}
+
+/* ===== JALUR PENDAKIAN (CARD) ===== */
+.kartu-jalur-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.kartu-jalur {
+  background-color: var(--putih-gading);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Card terangkat saat disorot mouse */
+.kartu-jalur:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.kartu-jalur img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+/* Foto jalur membesar pelan saat card disorot mouse */
+.kartu-jalur:hover img {
+  transform: scale(1.06);
+}
+
+.kartu-jalur-isi {
+  padding: 18px;
+}
+
+.kartu-tag {
+  display: inline-block;
+  background-color: rgba(181, 138, 69, 0.15); /* tint emas tipis */
+  color: var(--cokelat-kayu);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.kartu-jalur-isi h3 {
+  color: var(--hijau-hutan);
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.kartu-jalur-isi p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cokelat-kayu);
+  opacity: 0.85;
+}
+
+/* ===== BUDAYA JAWA ===== */
+/* Section budaya: latar krem + wallpaper motif batik kawung tipis */
+.budaya {
+  position: relative;
+  overflow: hidden;
+}
+
+.budaya::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('./assets/kawung.svg');
+  background-size: 110px 110px;
+  background-repeat: repeat;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Konten diletakkan di atas wallpaper kawung */
+.budaya .bagian-dalam {
+  position: relative;
+}
+
+.budaya-intro {
+  max-width: 760px;
+  line-height: 1.9;
+  margin-bottom: 44px;
+}
+
+/* Judul bagian kecil di dalam section budaya */
+.budaya-subjudul {
+  color: var(--hijau-hutan);
+  font-size: 24px;
+  margin-bottom: 22px;
+}
+
+/* Belah ketupat emas kecil di depan subjudul */
+.budaya-subjudul::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: var(--emas);
+  transform: rotate(45deg);
+  margin-right: 12px;
+}
+
+.kartu-budaya-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 48px;
+}
+
+/* Card budaya dengan garis tepi emas tipis */
+.kartu-budaya {
+  background-color: var(--putih-gading);
+  border: 1px solid rgba(181, 138, 69, 0.4);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(24, 59, 43, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.kartu-budaya:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 22px rgba(24, 59, 43, 0.16);
+}
+
+.budaya-ikon {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.kartu-budaya h3 {
+  color: var(--hijau-hutan);
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.kartu-budaya p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--cokelat-kayu);
+  opacity: 0.85;
+}
+
+/* Tag asal kuliner diberi jarak dengan teks di bawahnya */
+.kartu-budaya .kartu-tag {
+  margin-bottom: 12px;
+}
+
+/* ===== GALERI ===== */
+.galeri-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.galeri-item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(24, 59, 43, 0.15);
+}
+
+.galeri-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+/* Foto membesar pelan saat disorot mouse */
+.galeri-item:hover img {
+  transform: scale(1.08);
+}
+
+.galeri-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  color: var(--putih-gading);
+  font-size: 14px;
+  padding: 24px 14px 12px;
+  background: linear-gradient(transparent, rgba(24, 59, 43, 0.9));
+}
+
+/* ===== INFORMASI ===== */
+.kartu-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.kartu-info {
+  background-color: var(--putih-gading);
+  border-radius: 12px;
+  padding: 24px;
+  border-top: 4px solid var(--emas);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s;
+}
+
+.kartu-info:hover {
+  transform: translateY(-6px);
+}
+
+/* Ikon emoji di dalam lingkaran krem */
+.info-ikon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--krem);
+  border-radius: 50%;
+  font-size: 26px;
+}
+
+.kartu-info h3 {
+  color: var(--hijau-hutan);
+  font-size: 18px;
+  margin: 12px 0 8px;
+}
+
+.kartu-info p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--cokelat-kayu);
+  opacity: 0.85;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background-color: var(--hijau-hutan);
+  color: var(--krem);
+  padding: 60px 24px 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-logo {
+  color: var(--putih-gading);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.footer-deskripsi {
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.85;
+}
+
+.footer-judul {
+  color: var(--emas);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--krem);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 2;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--emas-terang);
+}
+
+.footer-teks {
+  font-size: 14px;
+  line-height: 2;
+  opacity: 0.85;
+}
+
+/* Baris copyright paling bawah */
+.footer-bawah {
+  border-top: 1px solid rgba(233, 223, 201, 0.25);
+  margin-top: 40px;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* ===== RESPONSIVE (TABLET & LAYAR HP) ===== */
+@media (max-width: 900px) {
+  .kartu-jalur-grid,
+  .kartu-info-grid,
+  .kartu-budaya-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  /* Ornamen gunungan disembunyikan agar teks hero tetap jelas */
+  .hero-gunungan {
+    display: none;
+  }
+
+  .tentang-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .galeri-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* Menu navbar berubah jadi hamburger di layar kecil */
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* Menu turun ke bawah navbar saat dibuka */
+  .navbar-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: var(--hijau-hutan);
+    padding: 10px 0 16px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  /* Kelas aktif ditambah lewat state React */
+  .navbar-menu.aktif {
+    display: flex;
+  }
+
+  .navbar-menu li {
+    padding: 12px 24px 0;
+    text-align: center;
+  }
+
+  /* Tombol login jadi lebar penuh di dalam menu HP */
+  .navbar-menu .tombol-login {
+    display: inline-block;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 540px) {
+  .kartu-jalur-grid,
+  .kartu-info-grid,
+  .kartu-budaya-grid,
+  .galeri-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tentang-fakta {
+    flex-direction: column;
+  }
+
+  /* Tombol hero menjadi satu kolom lebar penuh */
+  .hero-tombol {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-tombol .tombol-utama,
+  .hero-tombol .tombol-garis {
+    width: 100%;
+    text-align: center;
+  }
+
+  .bagian {
+    padding: 64px 20px;
+  }
+}
+
+/* ===== LOGIN ===== */
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(181, 138, 69, 0.18), transparent 34%),
+    linear-gradient(135deg, var(--hijau-hutan), #10271d);
+}
+
+.login-kartu {
+  width: min(100%, 440px);
+  padding: 42px;
+  background-color: var(--putih-gading);
+  border: 1px solid rgba(181, 138, 69, 0.45);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+
+.login-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--hijau-hutan);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-decoration: none;
+}
+
+.login-logo img {
+  width: 28px;
+  height: 28px;
+}
+
+.login-logo strong {
+  color: var(--emas);
+}
+
+.login-label {
+  margin-top: 32px;
+  color: var(--emas);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.login-kartu h1 {
+  margin-top: 4px;
+  color: var(--hijau-hutan);
+  font-size: 36px;
+  text-align: center;
+}
+
+.login-pengantar {
+  margin-top: 8px;
+  color: var(--cokelat-kayu);
+  font-size: 14px;
+  text-align: center;
+}
+
+.login-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.login-form label {
+  color: var(--hijau-hutan);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.login-form input {
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 8px;
+  padding: 0 14px;
+  color: var(--cokelat-kayu);
+  background-color: #fff;
+  border: 1px solid rgba(87, 58, 43, 0.25);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.login-form input:focus-visible,
+.login-form button:focus-visible,
+.login-kembali:focus-visible,
+.login-logo:focus-visible {
+  outline: 3px solid var(--emas-terang);
+  outline-offset: 3px;
+}
+
+.login-form button {
+  min-height: 48px;
+  margin-top: 4px;
+  color: var(--hijau-hutan);
+  background-color: var(--emas);
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.login-form button:hover {
+  background-color: var(--emas-terang);
+}
+
+.login-pesan {
+  color: var(--cokelat-kayu);
+  font-size: 13px;
+  text-align: center;
+}
+
+.login-kembali {
+  display: block;
+  margin-top: 22px;
+  color: var(--hijau-hutan);
+  font-size: 14px;
+  text-align: center;
+  text-decoration-color: var(--emas);
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .login-kartu {
+    padding: 32px 24px;
+  }
+}

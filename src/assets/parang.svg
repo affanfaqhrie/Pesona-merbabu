@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 24">
+  <!-- Ubin motif batik parang: belah ketupat dengan garis diagonal.
+       Dipakai berulang (repeat-x) sebagai pembatas antar section. -->
+  <defs>
+    <clipPath id="bidang-parang">
+      <path d="M40 1 L80 12 L40 23 L0 12 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Belah ketupat luar dan dalam -->
+  <path d="M40 1 L80 12 L40 23 L0 12 Z" fill="none" stroke="#B58A45" stroke-width="1.5" />
+  <path d="M40 6 L66 12 L40 18 L14 12 Z" fill="none" stroke="#B58A45" stroke-width="1" />
+
+  <!-- Garis diagonal khas motif parang, terpotong bentuk belah ketupat -->
+  <g clip-path="url(#bidang-parang)" stroke="#B58A45" stroke-width="2">
+    <path d="M-10 30 L30 -10" />
+    <path d="M6 30 L46 -10" />
+    <path d="M22 30 L62 -10" />
+    <path d="M38 30 L78 -10" />
+    <path d="M54 30 L94 -10" />
+    <path d="M70 30 L110 -10" />
+    <path d="M86 30 L126 -10" />
+  </g>
+</svg>

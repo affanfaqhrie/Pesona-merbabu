@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Ornamen motif batik kawung: empat kelopak + titik pusat -->
+  <g transform="rotate(45 32 32)" fill="none" stroke="#B58A45" stroke-width="2.5">
+    <ellipse cx="32" cy="14" rx="9" ry="12" />
+    <ellipse cx="32" cy="50" rx="9" ry="12" />
+    <ellipse cx="14" cy="32" rx="12" ry="9" />
+    <ellipse cx="50" cy="32" rx="12" ry="9" />
+  </g>
+  <circle cx="32" cy="32" r="4" fill="#B58A45" />
+</svg>
